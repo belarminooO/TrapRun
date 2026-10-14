@@ -1,0 +1,28 @@
+# Unity-generated directories
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# IDE and generated project files
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.unityproj
+*.tmp
+
+# Unity Asset Store tools and recordings
+AssetStoreTools*
+Recordings/
+
+# Do not commit downloaded or licensed media without confirming redistribution rights
+Assets/Audio/*.mp3
+ThirdPartyAssets/
