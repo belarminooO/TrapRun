@@ -1,49 +1,78 @@
-# TrapRun
+# 🏃 TrapRun
 
-TrapRun é um jogo 3D de obstáculos desenvolvido em Unity. O objetivo é progredir pelo percurso, recolher checkpoints e alcançar o fim no menor tempo possível, evitando quedas, canhões e NPCs.
+**TrapRun** é um jogo 3D de plataformas e obstáculos desenvolvido em Unity. O jogador tem de alcançar o fim do percurso no menor tempo possível, ultrapassando plataformas, quedas, canhões e NPCs que patrulham o cenário.
 
-## Funcionalidades
+O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, uma interface de tempo e desafios que aumentam a dificuldade ao longo do percurso.
 
-- Sistema de checkpoints e reposicionamento após quedas ou impactos.
-- Cronómetro e indicador de progresso.
-- Canhões com disparo temporizado e projéteis.
-- NPC com patrulha e perseguição através de `NavMesh`.
-- Cena principal, prefabs, perfis de renderização e scripts em C#.
+## 🎬 Vídeo de demonstração
 
-## Tecnologias
+[▶️ Assistir ou transferir o vídeo de gameplay](https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4)
 
-- Unity `6000.0.39f1`
-- C#
-- Universal Render Pipeline (URP)
-- Unity Input System e AI Navigation
+## 📦 Tecnologias
 
-## Abrir o projeto
+- **Unity 6.0.39f1** e **C#**
+- **Universal Render Pipeline (URP)**
+- **Unity Input System**
+- **Unity AI Navigation** e `NavMesh`
+- Prefabs, física e sistema de partículas do Unity
 
-1. Clone este repositório.
-2. No Unity Hub, adicione a pasta do projeto.
-3. Abra-o com Unity `6000.0.39f1`.
-4. Abra a cena `Assets/onlyup.unity` e execute-a no Editor.
+## 🚀 Funcionalidades
 
-## Assets de terceiros
+- Percurso 3D de plataformas com obstáculos e zonas de queda.
+- Checkpoints que guardam o progresso e reposicionam o jogador.
+- Cronómetro e barra de progresso na interface.
+- Canhões com disparo temporizado, projéteis e efeitos visuais.
+- NPC com patrulha, deteção do jogador e perseguição através de `NavMesh`.
+- Dados de navegação, prefabs e perfis de renderização incluídos no projeto.
 
-O projeto original continha cerca de 6,8 GB de pacotes e texturas de terceiros. Esses ficheiros não são distribuídos neste repositório, quer pelo tamanho, quer para respeitar as respetivas licenças. Por isso, algumas referências visuais da cena podem aparecer em falta numa cópia nova.
+## 🧭 Processo de desenvolvimento
 
-O repositório preserva o trabalho autoral do jogo — cena, scripts, prefabs, configurações e dados de navegação. Para reconstruir a versão completa, importe no Unity os pacotes licenciados/originais usados no projeto e associe os assets em falta.
+O nível foi construído como um percurso vertical de dificuldade progressiva. A lógica principal está organizada em componentes Unity responsáveis pelos checkpoints, pela interface, pelos canhões e pelo comportamento dos NPCs.
 
-Também foi excluída uma faixa de áudio comercial existente no projeto original.
+A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os checkpoints iniciam e terminam a contagem de tempo, enquanto as quedas ou colisões com projéteis devolvem o jogador ao último ponto seguro alcançado.
 
-## Estrutura
+## 📚 O que foi consolidado
 
-```text
-Assets/
-├── scripts/       # lógica de checkpoints, canhões, IA e interface
-├── Prefabs/       # prefabs do jogo
-├── onlyup.unity   # cena principal
-├── onlyup/        # dados de NavMesh e volume
-├── Settings/      # configuração de renderização
-└── Shader/        # shader graph personalizado
-```
+- Programação de comportamentos de jogo em C# com `MonoBehaviour`.
+- Uso de `Collider`, triggers, `Rigidbody` e instanciamento de projéteis.
+- Construção de sistemas de checkpoints, progresso e temporizador.
+- Navegação de NPCs com `NavMeshAgent` e máquinas de estado de animação.
+- Organização de cenas, prefabs, materiais e assets num projeto Unity.
 
-## Direitos de autor
+## ▶️ Executar o projeto
 
-© 2025 Belarmino. Todos os direitos reservados. Os assets de terceiros permanecem sujeitos às suas licenças originais.
+1. Instale o [Git LFS](https://git-lfs.com/) e execute uma vez:
+
+   ```bash
+   git lfs install
+   ```
+
+2. Clone o repositório e obtenha os assets LFS:
+
+   ```bash
+   git clone https://github.com/belarminooO/TrapRun.git
+   cd TrapRun
+   git lfs pull
+   ```
+
+3. Abra a pasta no **Unity Hub** com o **Unity 6.0.39f1**.
+4. Abra `Assets/onlyup.unity` e carregue em **Play** no Editor.
+
+> O repositório é privado e inclui os assets necessários para abrir o projeto. Os ficheiros binários pesados são geridos por Git LFS; não desative o respetivo download ao clonar.
+
+## 📁 Estrutura do projeto
+
+| Localização | Conteúdo |
+| --- | --- |
+| `Assets/onlyup.unity` | Cena principal do jogo |
+| `Assets/scripts/` | Checkpoints, canhões, IA, interface e lógica de jogo |
+| `Assets/Prefabs/` | Prefabs utilizados no percurso |
+| `Assets/onlyup/` | Dados de navegação e perfis de volume |
+| `Assets/Settings/` | Configuração de renderização URP |
+| `Packages/` | Dependências do Unity |
+
+## 👤 Autoria
+
+Projeto pessoal desenvolvido por **Belarmino Sacate**.
+
+Os recursos e *asset packs* de terceiros mantêm as respetivas licenças. Não redistribua os assets fora deste repositório privado sem confirmar as condições aplicáveis.
