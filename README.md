@@ -1,4 +1,4 @@
-# 🏃 TrapRun
+# TrapRun
 
 **TrapRun** é um jogo 3D de plataformas e obstáculos desenvolvido em Unity. O jogador tem de alcançar o fim do percurso no menor tempo possível, ultrapassando plataformas, quedas, canhões e NPCs que patrulham o cenário.
 
@@ -6,11 +6,11 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 
 ![Gameplay do TrapRun](docs/figures/TrapRun.jpg)
 
-## 🎬 Vídeo de demonstração
+## Vídeo de demonstração
 
-[▶️ Assistir ou transferir o vídeo de gameplay](https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4)
+[Assistir ou transferir o vídeo de gameplay](https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4)
 
-## 📦 Tecnologias
+## Tecnologias
 
 - **Unity 6.0.39f1** e **C#**
 - **Universal Render Pipeline (URP)**
@@ -18,7 +18,7 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 - **Unity AI Navigation** e `NavMesh`
 - Prefabs, física e sistema de partículas do Unity
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
 - Percurso 3D de plataformas com obstáculos e zonas de queda.
 - Checkpoints que guardam o progresso e reposicionam o jogador.
@@ -27,13 +27,13 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 - NPC com patrulha, deteção do jogador e perseguição através de `NavMesh`.
 - Dados de navegação, prefabs e perfis de renderização incluídos no projeto.
 
-## 🧭 Processo de desenvolvimento
+## Processo de desenvolvimento
 
 O nível foi construído como um percurso vertical de dificuldade progressiva. A lógica principal está organizada em componentes Unity responsáveis pelos checkpoints, pela interface, pelos canhões e pelo comportamento dos NPCs.
 
 A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os checkpoints iniciam e terminam a contagem de tempo, enquanto as quedas ou colisões com projéteis devolvem o jogador ao último ponto seguro alcançado.
 
-## 📚 O que foi consolidado
+## O que foi consolidado
 
 - Programação de comportamentos de jogo em C# com `MonoBehaviour`.
 - Uso de `Collider`, triggers, `Rigidbody` e instanciamento de projéteis.
@@ -41,7 +41,7 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 - Navegação de NPCs com `NavMeshAgent` e máquinas de estado de animação.
 - Organização de cenas, prefabs, materiais e assets num projeto Unity.
 
-## ▶️ Executar o projeto
+## Executar o projeto
 
 1. Instale o [Git LFS](https://git-lfs.com/) e execute uma vez:
 
@@ -62,7 +62,7 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 
 > O repositório é privado. Os ficheiros binários pesados do projeto são geridos por Git LFS; não desative o respetivo download ao clonar. O envio completo dos assets para o GitHub encontra-se temporariamente pausado, pelo que o projeto só ficará integralmente disponível após a sincronização LFS ser retomada e concluída.
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 | Localização | Conteúdo |
 | --- | --- |
@@ -72,9 +72,3 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 | `Assets/onlyup/` | Dados de navegação e perfis de volume |
 | `Assets/Settings/` | Configuração de renderização URP |
 | `Packages/` | Dependências do Unity |
-
-## 👤 Autoria
-
-Projeto pessoal desenvolvido por **Belarmino Sacate**.
-
-Os recursos e *asset packs* de terceiros mantêm as respetivas licenças. Não redistribua os assets fora deste repositório privado sem confirmar as condições aplicáveis.
