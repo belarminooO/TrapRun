@@ -4,6 +4,8 @@
 
 O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, uma interface de tempo e desafios que aumentam a dificuldade ao longo do percurso.
 
+![Gameplay do TrapRun](docs/figures/TrapRun.jpg)
+
 ## 🎬 Vídeo de demonstração
 
 [▶️ Assistir ou transferir o vídeo de gameplay](https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4)
