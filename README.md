@@ -58,7 +58,7 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 3. Abra a pasta no **Unity Hub** com o **Unity 6.0.39f1**.
 4. Abra `Assets/onlyup.unity` e carregue em **Play** no Editor.
 
-> O repositório é privado e inclui os assets necessários para abrir o projeto. Os ficheiros binários pesados são geridos por Git LFS; não desative o respetivo download ao clonar.
+> O repositório é privado. Os ficheiros binários pesados do projeto são geridos por Git LFS; não desative o respetivo download ao clonar. O envio completo dos assets para o GitHub encontra-se temporariamente pausado, pelo que o projeto só ficará integralmente disponível após a sincronização LFS ser retomada e concluída.
 
 ## 📁 Estrutura do projeto
 
