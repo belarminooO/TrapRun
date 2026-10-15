@@ -6,9 +6,13 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 
 ![Gameplay do TrapRun](docs/figures/TrapRun.jpg)
 
+---
+
 ## Vídeo de demonstração
 
 [Assistir ou transferir o vídeo de gameplay](https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4)
+
+---
 
 ## Tecnologias
 
@@ -17,6 +21,8 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 - **Unity Input System**
 - **Unity AI Navigation** e `NavMesh`
 - Prefabs, física e sistema de partículas do Unity
+
+---
 
 ## Funcionalidades
 
@@ -27,11 +33,15 @@ O projeto reúne um nível jogável, sistemas de progresso e reposicionamento, u
 - NPC com patrulha, deteção do jogador e perseguição através de `NavMesh`.
 - Dados de navegação, prefabs e perfis de renderização incluídos no projeto.
 
+---
+
 ## Processo de desenvolvimento
 
 O nível foi construído como um percurso vertical de dificuldade progressiva. A lógica principal está organizada em componentes Unity responsáveis pelos checkpoints, pela interface, pelos canhões e pelo comportamento dos NPCs.
 
 A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os checkpoints iniciam e terminam a contagem de tempo, enquanto as quedas ou colisões com projéteis devolvem o jogador ao último ponto seguro alcançado.
+
+---
 
 ## O que foi consolidado
 
@@ -40,6 +50,8 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 - Construção de sistemas de checkpoints, progresso e temporizador.
 - Navegação de NPCs com `NavMeshAgent` e máquinas de estado de animação.
 - Organização de cenas, prefabs, materiais e assets num projeto Unity.
+
+---
 
 ## Executar o projeto
 
@@ -62,6 +74,8 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 
 > O repositório é privado. Os ficheiros binários pesados do projeto são geridos por Git LFS; não desative o respetivo download ao clonar. O envio completo dos assets para o GitHub encontra-se temporariamente pausado, pelo que o projeto só ficará integralmente disponível após a sincronização LFS ser retomada e concluída.
 
+---
+
 ## Estrutura do projeto
 
 | Localização | Conteúdo |
@@ -72,3 +86,18 @@ A cena principal, `Assets/onlyup.unity`, agrega os elementos do nível. Os check
 | `Assets/onlyup/` | Dados de navegação e perfis de volume |
 | `Assets/Settings/` | Configuração de renderização URP |
 | `Packages/` | Dependências do Unity |
+
+---
+
+## Contacto
+
+<a href="https://www.linkedin.com/in/belarmino-sacate-1b830037b/">
+  <img align="center" alt="LinkedIn" width="24px" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" />
+  LinkedIn Profile
+</a>
+<br>
+<br>
+<a href="mailto:belarmino.s.bs@gmail.com">
+  <img align="center" alt="Gmail" width="24px" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" />
+  belarmino.s.bs@gmail.com
+</a>
