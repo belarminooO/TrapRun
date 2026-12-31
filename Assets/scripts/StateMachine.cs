@@ -1,5 +1,3 @@
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,34 +11,35 @@ public class StateMachine : MonoBehaviour
     private Animator animator;
     private Vector3 distanceToPlayer;
 
-    private Vector3 worldDeltaPosition;
+    // O caminho at√© ao jogador s√≥ √© recalculado algumas vezes por segundo
+    private const float INTERVALO_CAMINHO = 0.25f;
+    private float proximoCalculo = 0f;
+    private NavMeshPath path;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
-
+        path = new NavMeshPath();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (player == null)
+        {
+            return;
+        }
+
         distanceToPlayer = (transform.position - player.transform.position);
         animator.SetFloat("distanceToPlayer", distanceToPlayer.magnitude);
 
-
-        NavMeshPath path = new NavMeshPath();
-        navMeshAgent.CalculatePath(player.transform.position, path); // Esta funÁ„o n„o deveria estar no Update (normalmente)
-
-        if (path.status != NavMeshPathStatus.PathComplete)
+        if (Time.time >= proximoCalculo)
         {
-            animator.SetBool("pathIsValid", false);
-
-        }
-        else
-        {
-            animator.SetBool("pathIsValid", true);
+            proximoCalculo = Time.time + INTERVALO_CAMINHO;
+            bool encontrado = navMeshAgent.CalculatePath(player.transform.position, path);
+            animator.SetBool("pathIsValid", encontrado && path.status == NavMeshPathStatus.PathComplete);
         }
 
         if (distanceToPlayer.magnitude <= 3f)
@@ -49,14 +48,18 @@ public class StateMachine : MonoBehaviour
         }
     }
 
-    // … necess·rio metÍ-lo p˙blico para aceder noutros scripts
+    // √â necess√°rio met√™-lo p√∫blico para aceder noutros scripts
     public void MoveToNextWaypoint()
     {
+        if (waypoints == null || waypoints.Length == 0)
+        {
+            return;
+        }
 
-        // Neste caso, a dimens„o do array de Waypoints ser· 3
+        // Neste caso, a dimens√£o do array de Waypoints ser√° 3
         currentTarget = (currentTarget + 1) % waypoints.Length;
 
-        // Esta funÁ„o vai fazÍ-lo desviar de todos os objetos no mapa
+        // Esta fun√ß√£o vai faz√™-lo desviar de todos os objetos no mapa
         navMeshAgent.SetDestination(waypoints[currentTarget].position);
     }
 }

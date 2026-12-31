@@ -58,7 +58,7 @@ This repository contains **TrapRun**, a 3D platform and obstacle game developed 
 The primary goal of this project is to build a complete playable level: the player must reach the end as fast as possible, avoiding falls, cannons and an enemy that patrols the course.
 
 > [!NOTE]
-> The messages in the game are in Portuguese.
+> The messages in the game are in Portuguese. The scripts were revised after the course: checkpoints are never counted twice, the player returns to the right place without the old speed, and the messages show accents correctly.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

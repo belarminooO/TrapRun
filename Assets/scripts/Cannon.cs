@@ -10,9 +10,9 @@ public class Cannon : MonoBehaviour
     private AudioSource audioSource; // Componente AudioSource
     private Rigidbody bulletInstance;
     public ParticleSystem muzzleFlash;
-    [SerializeField] private Animator animador; // Referência ao Animator (opcional no Inspector)
+    [SerializeField] private Animator animador; // ReferÃªncia ao Animator (opcional no Inspector)
     private bool isfiring = false; // Flag para controlar o estado de disparo
-    [Range(0f, 1f)] public float fireDelayOffset = 0f; // Ajuste fino do delay (padrão: 0 segundos)
+    [Range(0f, 1f)] public float fireDelayOffset = 0f; // Ajuste fino do delay (padrÃ£o: 0 segundos)
 
     void Start()
     {
@@ -23,33 +23,25 @@ public class Cannon : MonoBehaviour
             audioSource = gameObject.AddComponent<AudioSource>();
         }
 
-        // Obtém o Animator, se não estiver atribuído no Inspector
+        // ObtÃ©m o Animator, se nÃ£o estiver atribuÃ­do no Inspector
         if (animador == null)
         {
             animador = GetComponent<Animator>();
             if (animador == null)
             {
-                Debug.LogError("Animator não encontrado no canhão! Adicione um componente Animator ou atribua no Inspector.");
-                return; // Sai do Start se o Animator não estiver disponível
+                Debug.LogError("Animator nÃ£o encontrado no canhÃ£o! Adicione um componente Animator ou atribua no Inspector.");
+                return; // Sai do Start se o Animator nÃ£o estiver disponÃ­vel
             }
         }
 
 
-        // Inicia a sequência de disparos do canhão
+        // Inicia a sequÃªncia de disparos do canhÃ£o
         proximoDisparo();
     }
 
     private void executar()
     {
-        // Verifica se o animador está disponível
-        //if (animador == null)
-        //{
-        //    Debug.LogWarning("Animator não está disponível. A animação de disparo não será executada.");
-        //    fire();
-        //    return;
-        //}
-
-        // Ativa a animação de disparo
+        // Ativa a animaÃ§Ã£o de disparo
         animador.SetBool("Disparo", true);
         isfiring = true;
 
@@ -61,33 +53,42 @@ public class Cannon : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Duração da animação 'Disparo' não encontrada. Usando 0.5f como fallback.");
+            Debug.LogWarning("DuraÃ§Ã£o da animaÃ§Ã£o 'Disparo' nÃ£o encontrada. Usando 0.5f como fallback.");
             StartCoroutine(DispararComAtraso(0.5f + fireDelayOffset));
         }
     }
 
     private IEnumerator DispararComAtraso(float atraso)
     {
-        yield return new WaitForSeconds(atraso); // Aguarda o delay baseado na duração da animação
+        yield return new WaitForSeconds(atraso); // Aguarda o delay baseado na duraÃ§Ã£o da animaÃ§Ã£o
         fire();
-        Invoke(nameof(resetfire), 0f); // Reset imediato após os efeitos
+        Invoke(nameof(resetfire), 0f); // Reset imediato apÃ³s os efeitos
     }
 
     private void fire()
     {
-        muzzleFlash.Play();
+        if (myBullet == null || shootPosition == null)
+        {
+            Debug.LogError("Falta atribuir a bala ou o ponto de disparo no Inspector!");
+            return;
+        }
+
+        if (muzzleFlash != null)
+        {
+            muzzleFlash.Play();
+        }
+
         bulletInstance = Instantiate(myBullet, shootPosition.position, shootPosition.rotation);
         bulletInstance.AddForce(Vector3.right * bulletForce);
 
-        // Toca o som de disparo com debug
+        // Toca o som de disparo
         if (fireSound != null && audioSource.isActiveAndEnabled)
         {
             audioSource.PlayOneShot(fireSound);
-            Debug.Log("Tocando som de disparo: " + fireSound.name);
         }
         else
         {
-            Debug.LogError("somDisparo é nulo ou AudioSource não está ativo!");
+            Debug.LogWarning("Som de disparo por atribuir ou AudioSource inativo.");
         }
 
         Destroy(bulletInstance.gameObject, 4.0f);
@@ -108,25 +109,23 @@ public class Cannon : MonoBehaviour
         {
             foreach (AnimationClip clip in animador.runtimeAnimatorController.animationClips)
             {
-                if (clip.name.ToLower() == "disparo2") // Mantém o nome da animação original
+                if (clip.name.ToLower() == "disparo2") // MantÃ©m o nome da animaÃ§Ã£o original
                 {
-                    Debug.Log("Animação encontrada: " + clip.name + ", duração: " + clip.length);
                     return clip.length;
                 }
             }
-            Debug.LogWarning("Animação 'Disparo' não encontrada. Animações");
         }
-        return 0f; // Retorna 0 se a animação não for encontrada
+        return 0f; // Retorna 0 se a animaÃ§Ã£o nÃ£o for encontrada
     }
 
 
     private void proximoDisparo()
     {
-        // Agenda o próximo disparo com um atraso aleatório entre 2 e 3 segundos
+        // Agenda o prÃ³ximo disparo com um atraso aleatÃ³rio entre 2 e 3 segundos
         float delay = Random.Range(2.0f, 3.0f);
         Invoke(nameof(executar), delay);
 
-        // Agenda o próximo disparo após o atual
+        // Agenda o prÃ³ximo disparo apÃ³s o atual
         Invoke(nameof(proximoDisparo), delay);
     }
 }

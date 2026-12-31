@@ -3,7 +3,7 @@ using TMPro;
 
 public class Canvas : MonoBehaviour
 {
-    public TMP_Text canvasText; // Texto original, n„o utilizado para as novas mensagens
+    public TMP_Text canvasText; // Texto original, n√£o utilizado para as novas mensagens
     public TMP_Text timerCountText; // Texto para exibir o temporizador
     public TMP_Text messageText; // Texto para exibir mensagens do jogo
 
@@ -18,12 +18,12 @@ public class Canvas : MonoBehaviour
     {
         if (canvasText == null)
         {
-            Debug.LogError("canvasText n„o atribuÌdo no script Canvas!");
+            Debug.LogError("canvasText n√£o atribu√≠do no script Canvas!");
         }
 
         if (timerCountText == null)
         {
-            Debug.LogError("timerCountText n„o atribuÌdo no script Canvas!");
+            Debug.LogError("timerCountText n√£o atribu√≠do no script Canvas!");
         }
         else
         {
@@ -32,11 +32,11 @@ public class Canvas : MonoBehaviour
 
         if (messageText == null)
         {
-            Debug.LogError("messageText n„o atribuÌdo no script Canvas!");
+            Debug.LogError("messageText n√£o atribu√≠do no script Canvas!");
         }
         else
         {
-            messageText.text = "Para comeÁar o jogo, colete o checkpoint";
+            messageText.text = "Para come√ßar o jogo, colete o checkpoint";
         }
     }
 
@@ -80,7 +80,7 @@ public class Canvas : MonoBehaviour
         isTimerRunning = false;
         if (messageText != null)
         {
-            messageText.text = $"ParabÈns! VocÍ concluiu todos os {totalCheckpoints} checkpoints em {timerCountText.text}";
+            messageText.text = $"Parab√©ns! Voc√™ concluiu todos os {totalCheckpoints} checkpoints em {(timerCountText != null ? timerCountText.text : "pouco tempo")}";
             isFinalMessageActive = true;
             finalMessageTime = 10f; 
         }
@@ -91,6 +91,11 @@ public class Canvas : MonoBehaviour
         int hours = Mathf.FloorToInt(elapsedTime / 3600);
         int minutes = Mathf.FloorToInt((elapsedTime % 3600) / 60);
         int seconds = Mathf.FloorToInt(elapsedTime % 60);
+
+        if (timerCountText == null)
+        {
+            return;
+        }
 
         timerCountText.text = $"{hours} hrs {minutes} min {seconds} seg";
     }

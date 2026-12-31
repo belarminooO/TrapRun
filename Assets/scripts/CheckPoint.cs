@@ -5,50 +5,57 @@ using UnityEngine.UI;
 
 public class CheckPoint : MonoBehaviour
 {
-    [SerializeField] private GameObject player; // Referência ao jogador
+    [SerializeField] private GameObject player; // ReferÃªncia ao jogador
     [SerializeField] private List<GameObject> checkPoints; // Lista de checkpoints
     [SerializeField] private Vector3 vectorPoint; // Ponto de retorno
-    [SerializeField] private Canvas canvas; // Referência ao script Canvas
-    [SerializeField] private Slider progressSlider; // Referência ao Slider
+    [SerializeField] private Canvas canvas; // ReferÃªncia ao script Canvas
+    [SerializeField] private Slider progressSlider; // ReferÃªncia ao Slider
 
-    private Animator playerAnimator; // Referência ao Animator do jogador
-    private float fallTime = 0f; // Tempo que isFalling está ativo
+    private Animator playerAnimator; // ReferÃªncia ao Animator do jogador
+    private float fallTime = 0f; // Tempo que isFalling estÃ¡ ativo
     private const float MAX_FALL_TIME = 0.5f; // Limite de 0.5 segundos
     private bool atingido = false;
     private int checkpointsCollected = 0; // Contador de checkpoints coletados
+    private readonly HashSet<GameObject> coletados = new HashSet<GameObject>(); // Evita contar o mesmo checkpoint duas vezes
 
     void Start()
     {
-        // Verifica se o player está atribuído
+        // Verifica se o player estÃ¡ atribuÃ­do
         if (player == null)
         {
-            Debug.LogError("Player não atribuído no script CheckPoint!");
+            Debug.LogError("Player nÃ£o atribuÃ­do no script CheckPoint!");
             return;
         }
 
-        // Verifica se o canvas está atribuído
+        // Antes do primeiro checkpoint, o jogador volta ao sÃ­tio onde comeÃ§ou
+        if (vectorPoint == Vector3.zero)
+        {
+            vectorPoint = player.transform.position;
+        }
+
+        // Verifica se o canvas estÃ¡ atribuÃ­do
         if (canvas == null)
         {
-            Debug.LogError("Canvas não atribuído no script CheckPoint!");
+            Debug.LogError("Canvas nÃ£o atribuÃ­do no script CheckPoint!");
             return;
         }
 
-        // Verifica se o slider está atribuído
+        // Verifica se o slider estÃ¡ atribuÃ­do
         if (progressSlider == null)
         {
-            Debug.LogError("ProgressSlider não atribuído no script CheckPoint!");
+            Debug.LogError("ProgressSlider nÃ£o atribuÃ­do no script CheckPoint!");
             return;
         }
 
-        // Configura o slider com o número total de checkpoints
+        // Configura o slider com o nÃºmero total de checkpoints
         progressSlider.maxValue = checkPoints.Count;
         progressSlider.value = 0;
 
-        // Obtém o Animator do jogador
+        // ObtÃ©m o Animator do jogador
         playerAnimator = player.GetComponent<Animator>();
         if (playerAnimator == null)
         {
-            Debug.LogError("Animator não encontrado no jogador!");
+            Debug.LogError("Animator nÃ£o encontrado no jogador!");
             return;
         }
     }
@@ -57,37 +64,58 @@ public class CheckPoint : MonoBehaviour
     {
         if (playerAnimator != null && playerAnimator.GetBool("isFalling"))
         {
-            fallTime += Time.deltaTime; // Incrementa o tempo enquanto isFalling está ativo
-            Debug.Log("Tempo de queda: " + fallTime + " segundos");
+            fallTime += Time.deltaTime; // Incrementa o tempo enquanto isFalling estÃ¡ ativo
 
             if (fallTime >= MAX_FALL_TIME)
             {
-                Debug.Log("Jogador caiu por mais de 0.5 segundos! Reposicionando para: " + vectorPoint);
-                player.transform.position = vectorPoint;
-                fallTime = 0f; // Reseta o contador
-                atingido = false;
+                Reposicionar();
             }
         }
         else if (atingido)
         {
-            Debug.Log("ATINGIDOO! Reposicionando para: " + vectorPoint);
-            player.transform.position = vectorPoint;
-            fallTime = 0f; // Reseta o contador
-            atingido = false;
+            Reposicionar();
         }
         else
         {
-            fallTime = 0f; // Reseta o contador se isFalling não estiver ativo
+            fallTime = 0f; // Reseta o contador se isFalling nÃ£o estiver ativo
         }
+    }
+
+    // Leva o jogador para o Ãºltimo checkpoint, sem a velocidade que trazia
+    private void Reposicionar()
+    {
+        // Um CharacterController ativo ignora a mudanÃ§a direta de posiÃ§Ã£o
+        CharacterController controller = player.GetComponent<CharacterController>();
+        bool controllerAtivo = controller != null && controller.enabled;
+        if (controllerAtivo)
+        {
+            controller.enabled = false;
+        }
+
+        player.transform.position = vectorPoint;
+
+        Rigidbody corpo = player.GetComponent<Rigidbody>();
+        if (corpo != null && !corpo.isKinematic)
+        {
+            corpo.linearVelocity = Vector3.zero;
+            corpo.angularVelocity = Vector3.zero;
+        }
+
+        if (controllerAtivo)
+        {
+            controller.enabled = true;
+        }
+
+        fallTime = 0f; // Reseta o contador
+        atingido = false;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Colidiu com: " + other.gameObject.name + ", Tag: " + other.gameObject.tag);
-        if (checkPoints.Contains(other.gameObject))
+        // Add devolve false se este checkpoint jÃ¡ tiver sido contado
+        if (checkPoints.Contains(other.gameObject) && coletados.Add(other.gameObject))
         {
             vectorPoint = other.transform.position; // Atualiza o ponto de retorno
-            Debug.Log("Checkpoint atingido! Novo vectorPoint: " + vectorPoint);
             checkpointsCollected++;
 
             // Atualiza o slider
@@ -97,26 +125,22 @@ public class CheckPoint : MonoBehaviour
             if (checkpointsCollected == 1)
             {
                 canvas.StartTimer();
-                Debug.Log("Primeiro checkpoint coletado! Temporizador iniciado.");
             }
 
-            // Se for o último checkpoint, para o temporizador
+            // Se for o Ãºltimo checkpoint, para o temporizador
             if (checkpointsCollected == checkPoints.Count)
             {
                 canvas.StopTimer(checkPoints.Count);
-                Debug.Log("Último checkpoint coletado! Temporizador parado.");
             }
 
-            Destroy(other.gameObject); // Destrói o checkpoint
+            Destroy(other.gameObject); // DestrÃ³i o checkpoint
         }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Colisão com: " + collision.gameObject.name + ", Tag: " + collision.gameObject.tag);
         if (collision.gameObject.CompareTag("mybullet"))
         {
-            Debug.Log("*********PLAYER ATINGIDO*********");
             atingido = true;
         }
     }

@@ -2,34 +2,31 @@ using UnityEngine;
 
 public class Oscilador : MonoBehaviour
 {
-    [SerializeField] private string playerTag = "Player"; // Tag do jogador para verificaÁ„o
-    [SerializeField] private bool desativarAoColidir = true; // Determina se o Collider ser· configurado como trigger
+    [SerializeField] private string playerTag = "Player"; // Tag do jogador para verifica√ß√£o
+    [SerializeField] private bool desativarAoColidir = true; // Determina se o Collider ser√° configurado como trigger
 
 
     void Start()
     {
-        // ObtÈm o Collider do objeto
+        // Obt√©m o Collider do objeto
         Collider collider = GetComponent<Collider>();
         if (collider != null)
         {
             // Configura Is Trigger com base no valor de desativarAoColidir
             collider.isTrigger = desativarAoColidir;
-
-            // Aviso se o Collider n„o foi encontrado
-            if (collider == null)
-            {
-                Debug.LogWarning($"O objeto {gameObject.name} n„o possui um Collider!");
-            }
+        }
+        else
+        {
+            Debug.LogWarning($"O objeto {gameObject.name} n√£o possui um Collider!");
         }
     }
 
-    // OnTriggerEnter È chamado quando outro collider entra no trigger
+    // OnTriggerEnter √© chamado quando outro collider entra no trigger
     private void OnTriggerEnter(Collider other)
     {
-        // Verifica se o objeto que colidiu tem a tag do jogador e se a desativaÁ„o est· habilitada
+        // Verifica se o objeto que colidiu tem a tag do jogador e se a desativa√ß√£o est√° habilitada
         if (other.CompareTag(playerTag) && desativarAoColidir)
         {
-            Debug.LogWarning("DESATIVADO");
             gameObject.SetActive(false); // Desativa o objeto atual
         }
     }
