@@ -59,9 +59,6 @@ The project covers the main parts of a small 3D game: physics and collisions, an
   <a href="https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> The messages in the game are in Portuguese. The scripts were revised later: checkpoints are never counted twice, the player returns to the right place without the old speed, and the messages show accents correctly.
-
 ### Built With
 
 * ![Unity](https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white)
