@@ -27,7 +27,14 @@
         <li><a href="#features--key-highlights">Features & Key Highlights</a></li>
       </ul>
     </li>
-    <li><a href="#project-breakdown">Project Breakdown</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#how-the-parts-work-together">How the Parts Work Together</a></li>
+        <li><a href="#enemy-behaviour">Enemy Behaviour</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -84,15 +91,8 @@ The project covers the main parts of a small 3D game: physics and collisions, an
 
 ---
 
-<!-- PROJECT BREAKDOWN -->
-## Project Breakdown
-
-```mermaid
-stateDiagram-v2
-    [*] --> Patrol
-    Patrol --> Chase: player is close and the path is valid
-    Chase --> Patrol: player escapes
-```
+<!-- PROJECT STRUCTURE -->
+## Project Structure
 
 | Location | Content |
 | --- | --- |
@@ -100,6 +100,13 @@ stateDiagram-v2
 | `Assets/scripts/` | Checkpoints, cannons, enemy and interface |
 | `Assets/Prefabs/` | Reusable level objects |
 | `Assets/Settings/` | Universal Render Pipeline settings |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- HOW IT WORKS -->
+## How It Works
 
 ### How the Parts Work Together
 
@@ -111,6 +118,15 @@ flowchart LR
     P -- falls or is hit --> R[Return to the last checkpoint]
     C --> R
     C --> I[Canvas: timer and progress]
+```
+
+### Enemy Behaviour
+
+```mermaid
+stateDiagram-v2
+    [*] --> Patrol
+    Patrol --> Chase: player is close and the path is valid
+    Chase --> Patrol: player escapes
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
