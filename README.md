@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**TrapRun** is a 3D platform game about speed and precision. The player jumps from platform to platform, avoids cannons and escapes from an enemy that patrols the course, always against the clock.
+
+It is a complete playable level developed with **Unity** and **C#**, from the first checkpoint to the finish. Each fall or hit sends the player back to the last checkpoint, but the timer never stops, so every mistake has a price.
+
+The project covers the main parts of a small 3D game: physics and collisions, animation, particles and sound, an interface that follows the state of the game, and an enemy with a simple artificial intelligence that finds its own path.
+
 <div align="center">
   <a href="https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4"><img src="docs/figures/TrapRun.jpg" alt="TrapRun gameplay" width="800"></a>
   <br>
   <a href="https://github.com/belarminooO/TrapRun/releases/download/gameplay-demo/TrapRunVideo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **TrapRun**, a 3D platform and obstacle game developed with Unity and C#.
-
-The primary goal of this project is to build a complete playable level: the player must reach the end as fast as possible, avoiding falls, cannons and an enemy that patrols the course.
-
 > [!NOTE]
-> The messages in the game are in Portuguese. The scripts were revised after the course: checkpoints are never counted twice, the player returns to the right place without the old speed, and the messages show accents correctly.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
+> The messages in the game are in Portuguese. The scripts were revised later: checkpoints are never counted twice, the player returns to the right place without the old speed, and the messages show accents correctly.
 
 ### Built With
 
@@ -82,6 +80,8 @@ The primary goal of this project is to build a complete playable level: the play
 **Cannons:** shots are synchronised with the animation, with physics, particles and sound.
 
 **Enemy with AI:** the enemy patrols between points and chases the player when it finds a path.
+
+**Moving Obstacles:** oscillating objects change the course and force the player to wait for the right moment.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -104,6 +104,18 @@ stateDiagram-v2
 | `Assets/Prefabs/` | Reusable level objects |
 | `Assets/Settings/` | Universal Render Pipeline settings |
 
+### How the Parts Work Together
+
+```mermaid
+flowchart LR
+    P[Player] -- enters --> C[CheckPoint]
+    K[Cannon] -- projectile hits --> P
+    E[Enemy: patrol and chase] -- catches --> P
+    P -- falls or is hit --> R[Return to the last checkpoint]
+    C --> R
+    C --> I[Canvas: timer and progress]
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -114,6 +126,7 @@ stateDiagram-v2
 * **Triggers and physics:** checkpoints and projectiles depend on correct colliders and rigid bodies.
 * **Navigation:** `NavMeshAgent` finds the path, while the animator controls the state of the enemy.
 * **Large files:** Git LFS keeps models and textures out of the normal Git history.
+* **Reset everything:** after a fall, the position is not enough. The old speed must also be removed, or the player falls again.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
